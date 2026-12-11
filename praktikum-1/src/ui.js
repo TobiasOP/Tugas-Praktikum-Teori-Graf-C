@@ -32,6 +32,8 @@ function tampilkan() {
   const dipakai = $("semua").checked ? hasil.solusi : hasil.solusi.slice(0, 1);
   $("solusi").innerHTML = dipakai.slice(0, 100)
     .map(p => `<li>${p.map(s => s.nilai).join(" → ")} <small>(indeks ${p.map(s => s.indeks + 1).join(", ")})</small></li>`).join("");
+  if (dipakai.length > 100)
+    $("solusi").innerHTML += `<small>Hanya 100 dari ${dipakai.length} solusi yang didaftar.</small>`;
   gambar(dipakai);
 }
 
@@ -40,7 +42,9 @@ function gambar(solusi) {
   // Tree terlalu besar: yang digambar hanya jalur solusi.
   const penuh = hasil.stat.v <= BATAS_GAMBAR;
   const semuaSorot = penuh ? null : new Set(solusi.slice(0, 100).flat());
-  if (!penuh) $("pesan").textContent = "Tree terlalu besar untuk digambar utuh, hanya jalur solusi yang ditampilkan.";
+  const info = "Tree terlalu besar untuk digambar utuh, hanya jalur solusi yang ditampilkan.";
+  // Ditambahkan, bukan ditimpa, supaya peringatan N > 18 tetap terlihat.
+  if (!penuh && !$("pesan").textContent.includes(info)) $("pesan").textContent += " " + info;
   let kolom = 0, garis = "", bulat = "";
   // Leaf mengisi kolom berurutan, induk diletakkan di tengah anak-anaknya.
   function letak(s) {
@@ -86,6 +90,7 @@ $("kanvas").addEventListener("pointermove", e => {
 });
 
 $("proses").onclick = proses;
+$("deret").onkeydown = e => { if (e.key === "Enter") proses(); };
 $("semua").onchange = tampilkan;
 $("besar").onclick = () => zoom(1.3);
 $("kecil").onclick = () => zoom(1 / 1.3);
@@ -94,11 +99,12 @@ document.querySelectorAll("[data-deret]").forEach(b =>
 
 $("acak").onclick = () => {
   const n = Number($("n").value), min = Number($("min").value), max = Number($("max").value);
-  if (!Number.isInteger(n) || n < 0 || n > 100 || min > max) {
-    $("pesan").textContent = "N harus 0 sampai 100, dan min tidak boleh lebih besar dari max.";
+  const lo = Math.ceil(min), hi = Math.floor(max);
+  const kosong = ["n", "min", "max"].some(id => $(id).value === "");
+  if (kosong || !Number.isInteger(n) || n < 0 || n > 100 || lo > hi) {
+    $("pesan").textContent = "Isi N (0 sampai 100), min, dan max. Rentang min-max harus memuat bilangan bulat.";
     return;
   }
-  const lo = Math.ceil(min), hi = Math.floor(max);
   $("deret").value = Array.from({ length: n }, () => lo + Math.floor(Math.random() * (hi - lo + 1))).join(", ");
   proses();
 };
@@ -106,7 +112,8 @@ $("acak").onclick = () => {
 $("file").onchange = async e => {
   const f = e.target.files[0];
   if (!f) return;
-  $("deret").value = (await f.text()).trim();
+  // Input satu baris membuang karakter newline, jadi ubah dulu ke spasi supaya angka tidak menempel.
+  $("deret").value = (await f.text()).trim().replace(/\s+/g, " ");
   e.target.value = "";
   proses();
 };

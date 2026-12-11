@@ -48,7 +48,12 @@ function pilih(v) {
 
 function jalankan() {
   const v = bacaKotak($("kotak").value);
-  if (v === null) { $("hasil").textContent = "Isi dengan a1 sampai h8, atau baris,kolom (1-8)."; return; }
+  if (v === null) {
+    tour = null; // jangan sisakan tour lama yang bisa beda mode
+    gambar();
+    $("hasil").textContent = "Isi dengan a1 sampai h8, atau baris,kolom (1-8).";
+    return;
+  }
   awal = v;
   const closed = $("mode").value === "closed";
   const mulai = performance.now();
