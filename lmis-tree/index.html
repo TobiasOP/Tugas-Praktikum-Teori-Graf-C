@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LMIS dengan Tree</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<h1>Largest Monotonically Increasing Subsequence</h1>
+<p>
+  <input id="deret" aria-label="Deret angka" value="4, 1, 13, 7, 0, 2, 8, 11, 3">
+  <button id="proses">Bangun tree</button>
+</p>
+<p>
+  <button data-deret="4, 1, 13, 7, 0, 2, 8, 11, 3">Kasus wajib</button>
+  <button data-deret="">Kosong</button>
+  <button data-deret="7">Satu elemen</button>
+  <button data-deret="-5, -2, -8, 0, 3, -1">Negatif</button>
+  <button data-deret="2, 2, 3, 3, 1, 4">Duplikat</button>
+  <button data-deret="9, 7, 5, 3, 1">Turun</button>
+</p>
+<p>
+  N <input id="n" type="number" value="10">
+  min <input id="min" type="number" value="-20">
+  max <input id="max" type="number" value="50">
+  <button id="acak">Acak</button>
+  <label>Unggah .txt/.csv <input id="file" type="file" accept=".txt,.csv"></label>
+</p>
+<p id="pesan" role="alert"></p>
+<dl id="statistik"></dl>
+<label><input id="semua" type="checkbox" checked> Tampilkan semua solusi terpanjang</label>
+<ol id="solusi"></ol>
+<p>Geser dengan drag, zoom dengan scroll. <button id="besar">+</button> <button id="kecil">−</button></p>
+<svg id="kanvas" aria-label="Diagram tree"></svg>
+<script src="src/tree.js"></script>
+<script src="src/ui.js"></script>
+</body>
+</html>
