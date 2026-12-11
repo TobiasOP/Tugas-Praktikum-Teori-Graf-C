@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knight's Tour 8x8</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<h1>The Knight's Tour</h1>
+<p>
+  <label>Kotak awal <input id="kotak" value="a1" size="5"></label>
+  <label>Mode <select id="mode">
+    <option value="open">Open Tour</option>
+    <option value="closed">Closed Tour</option>
+  </select></label>
+  <button id="cari">Cari tour</button>
+  <button id="acak">Random Start</button>
+  <label><input id="nomor" type="checkbox" checked> Nomor langkah</label>
+</p>
+<main>
+  <svg id="papan" viewBox="0 0 480 480" aria-label="Papan catur">
+    <defs><marker id="panah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10z"/></marker></defs>
+    <g id="isi"></g>
+  </svg>
+  <div id="hasil" aria-live="polite"></div>
+</main>
+<script src="src/graph.js"></script>
+<script src="src/ui.js"></script>
+</body>
+</html>
